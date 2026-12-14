@@ -40,6 +40,20 @@ class OcraOtpProvider_generateUTest extends AbstractOcraOtpProviderUTest {
                 .addTransaction(eq(USER_ID), any(), nullable(Long.class));
     }
 
+    @Test
+    void otpExpirationIsConvertedToTimeCounter() throws Exception {
+        TestOtpData transactionData = sampleTransactionData();
+        TestOtpRequest request = TestFixtures.otpRequest(USER_ID, transactionData);
+        request.setOtpExpiration(60L);
+        byte[] secretKey = TestFixtures.validSecretKey();
+        when(secretKeyProvider.getSecretKey(USER_ID)).thenReturn(secretKey);
+
+        String otp = ocraOtpProvider.generate(request);
+
+        assertEquals(invokeGenerateOtp(secretKey, cachedOtpData(request, 1L),
+                timeStepUtil.currentTimeStep(60L)), otp);
+    }
+
 
     @Test
     void secretKeyProviderThrowsException_throwsOtpExceptionWithFailedToGenerateMessage() {

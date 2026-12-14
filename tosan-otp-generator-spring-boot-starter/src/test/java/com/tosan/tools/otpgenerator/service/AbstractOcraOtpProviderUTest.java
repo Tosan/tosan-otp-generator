@@ -76,7 +76,7 @@ public abstract class AbstractOcraOtpProviderUTest extends AbstractUTest {
         return cached;
     }
 
-    protected String invokeGenerateOtp(byte[] secretKey, TestOtpData transactionData, long timeCounter)
+    protected String invokeGenerateOtp(byte[] secretKey, OtpData transactionData, long timeCounter)
             throws Exception {
         Method generateOtpMethod = OcraOtpProvider.class.getDeclaredMethod(
                 "generateOtp", byte[].class, String.class, long.class, int.class, long.class);
@@ -86,7 +86,7 @@ public abstract class AbstractOcraOtpProviderUTest extends AbstractUTest {
                 ocraOtpProvider, secretKey, transactionDataString, timeCounter, 6, 1L);
     }
 
-    protected String invokeGenerateOtp(byte[] secretKey, TestOtpData transactionData, long timeCounter, long issuance)
+    protected String invokeGenerateOtp(byte[] secretKey, OtpData transactionData, long timeCounter, long issuance)
             throws Exception {
         Method generateOtpMethod = OcraOtpProvider.class.getDeclaredMethod(
                 "generateOtp", byte[].class, String.class, long.class, int.class, long.class);
