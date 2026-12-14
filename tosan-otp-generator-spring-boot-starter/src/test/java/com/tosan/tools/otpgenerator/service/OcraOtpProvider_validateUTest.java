@@ -48,7 +48,7 @@ class OcraOtpProvider_validateUTest extends AbstractOcraOtpProviderUTest {
     }
 
     @Test
-    void otpExpirationFromVerificationRequest_isUsedAsTimeCounter() {
+    void otpExpirationFromVerificationRequest_isConvertedToTimeCounter() throws Exception {
 
         TestOtpData transactionData = sampleTransactionData();
         TestOtpRequest generateRequest = TestFixtures.otpRequest(USER_ID, transactionData);
@@ -58,7 +58,8 @@ class OcraOtpProvider_validateUTest extends AbstractOcraOtpProviderUTest {
         when(userTransactionManager.getRegisteredTransaction(eq(USER_ID), any()))
                 .thenReturn(cachedOtpData(generateRequest, 1L));
 
-        String generatedOtp = ocraOtpProvider.generate(generateRequest);
+        String generatedOtp = invokeGenerateOtp(TestFixtures.validSecretKey(), cachedOtpData(generateRequest, 1L),
+                timeStepUtil.currentTimeStep(60L));
         TestOtpVerificationRequest verificationRequest =
                 TestFixtures.otpVerificationRequest(USER_ID, transactionData, generatedOtp, 6, 60L);
 

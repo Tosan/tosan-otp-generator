@@ -50,7 +50,8 @@ public class OcraOtpProvider {
 
         otpValidator.validateGenerate(request);
 
-        long timeCounter = resolveTimeCounter(request);
+        long stepSecondsTtl = resolveTimeCounter(request);
+        long timeCounter = timeStepUtil.currentTimeStep(stepSecondsTtl);
 
         try {
             byte[] secretKey = secretKeyProvider.getSecretKey(request.getUserIdentifier());
@@ -118,14 +119,15 @@ public class OcraOtpProvider {
                                 long issuanceSequence) {
 
         try {
-            long currentStep = resolveTimeCounter(request);
+            long stepSecondsCurrentStep = resolveTimeCounter(request);
+            long timeCounter = timeStepUtil.currentTimeStep(stepSecondsCurrentStep);
             byte[] secretKey = secretKeyProvider.getSecretKey(userId);
 
             for (long step = -properties.getAllowedClockSkew(); step <= properties.getAllowedClockSkew(); step++) {
                 if (matchesSubmittedOtp(
                         secretKey,
                         transactionDataString,
-                        currentStep + step,
+                        timeCounter + step,
                         request.getOtp(),
                         request.getOtpLength(),
                         issuanceSequence)) {
